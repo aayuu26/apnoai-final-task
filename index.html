@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAWÉ — Pet Care &amp; Essentials</title>
+<style>
+:root{
+  --sage:#718875;
+  --sage-deep:#4c6150;
+  --cream:#F5F0E6;
+  --surface:#FAF7F2;
+  --charcoal:#252923;
+  --sand:#D9CBB8;
+  --muted:#5a6157;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--charcoal);background:var(--cream);line-height:1.7;overflow-x:hidden;}
+
+/* Navbar */
+nav{position:sticky;top:0;background:rgba(250,247,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--sand);display:flex;justify-content:space-between;align-items:center;padding:14px 6%;z-index:40;flex-wrap:wrap;gap:12px;}
+.logo{font-weight:800;font-size:22px;letter-spacing:.16em;color:var(--charcoal);}
+nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap;align-items:center;}
+nav a{text-decoration:none;color:var(--charcoal);font-size:14px;font-weight:600;transition:color .2s;}
+nav a:hover{color:var(--sage-deep);}
+.nav-cta{background:var(--sage);color:#fff!important;padding:9px 18px;border-radius:999px;}
+
+/* Hero */
+.hero{padding:76px 6% 84px;background:linear-gradient(135deg,#252923 0%,#4c6150 55%,#718875 100%);color:#fff;}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(245,240,230,.16);border:1px solid rgba(245,240,230,.35);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;}
+.hero h1{font-size:48px;line-height:1.12;margin-bottom:16px;}
+.hero p{font-size:17px;opacity:.95;margin-bottom:26px;max-width:560px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-block;background:var(--cream);color:var(--charcoal);padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s;border:none;cursor:pointer;}
+.btn:hover{transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.78);}
+.hero-img-wrap{background:rgba(245,240,230,.14);border:1px solid rgba(245,240,230,.3);padding:14px;border-radius:26px;box-shadow:0 24px 50px rgba(0,0,0,.28);}
+.hero-img-wrap img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:18px;display:block;}
+
+/* Ribbon */
+.ribbon{background:var(--sand);color:var(--charcoal);padding:14px 6%;display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;font-weight:700;letter-spacing:.05em;}
+
+/* Sections */
+section{padding:80px 6%;}
+.wrap{max-width:1180px;margin:0 auto;}
+.band-cream{background:var(--cream);}
+.band-surface{background:var(--surface);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);}
+.band-sage{background:var(--sage);color:#fff;}
+.band-sage .kicker{color:var(--cream);}
+.band-sage h2,.band-sage .sub{color:#fff;}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:8px;}
+h2{font-size:34px;line-height:1.2;margin-bottom:12px;color:var(--charcoal);}
+.sub{color:var(--muted);font-size:16px;max-width:720px;margin-bottom:34px;}
+
+/* About & Store Collage */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;}
+.story-card{background:#fff;border:1px solid var(--sand);border-radius:22px;padding:30px;}
+.story-card p+p{margin-top:14px;}
+.polaroid-stack{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
+.polaroid{background:#fff;padding:12px 12px 26px;border-radius:14px;border:1px solid var(--sand);box-shadow:0 14px 30px rgba(37,41,35,.12);transition:transform .25s;}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:8px;display:block;background:var(--surface);}
+.polaroid span{display:block;text-align:center;margin-top:10px;font-size:13px;font-weight:700;color:var(--muted);}
+.p-left{transform:rotate(-3deg);}
+.p-right{transform:rotate(3deg);margin-top:24px;}
+.polaroid:hover{transform:rotate(0deg) scale(1.03);}
+
+/* Cards */
+.cards-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;}
+.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+.cards-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:#fff;border:1px solid var(--sand);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(37,41,35,.12);}
+.card img{width:100%;aspect-ratio:4/4;object-fit:cover;object-position:center top;display:block;background:var(--surface);}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1;}
+.card-body h3{font-size:19px;margin-bottom:8px;color:var(--charcoal);}
+.card-body p{font-size:14px;color:var(--muted);flex:1;}
+.card-link{display:inline-block;margin-top:14px;color:var(--sage-deep);font-weight:700;text-decoration:none;font-size:14px;}
+
+/* Bunny Corner */
+.bunny-box{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:#fff;color:var(--charcoal);border-radius:28px;padding:32px;box-shadow:0 20px 44px rgba(0,0,0,.14);}
+.bunny-photos{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch;}
+.bunny-photos img{width:100%;object-fit:cover;object-position:center top;border-radius:16px;display:block;background:var(--surface);}
+.b-main{height:100%;min-height:280px;max-height:360px;}
+.b-side{display:grid;gap:14px;}
+.b-side img{aspect-ratio:4/3;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px;}
+.chip{background:var(--cream);border:1px solid var(--sand);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--charcoal);}
+
+/* Polaroid Collage Strip */
+.collage-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:20px;}
+
+/* Gallery */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;}
+.filter-btn{border:1px solid var(--sand);background:#fff;color:var(--charcoal);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--sage);color:#fff;border-color:var(--sage);}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.g-item{border:1px solid var(--sand);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:left;transition:transform .22s,box-shadow .22s;}
+.g-item:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(37,41,35,.12);}
+.g-item img{width:100%;aspect-ratio:4/4;object-fit:cover;object-position:center top;display:block;background:var(--surface);}
+.g-cap{padding:12px 15px;}
+.g-cap strong{display:block;font-size:15px;color:var(--charcoal);}
+.g-cap span{font-size:12px;color:var(--muted);}
+
+/* Contact & Forms */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;}
+.contact-card,.info-card{background:#fff;border:1px solid var(--sand);border-radius:22px;padding:30px;}
+.c-row{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--cream);}
+.c-row:last-of-type{border-bottom:none;}
+.btn-wa{display:inline-block;margin-top:10px;background:#25D366;color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;}
+label.f-label{font-size:13px;font-weight:700;display:block;margin-bottom:4px;color:var(--charcoal);}
+select.f-input,input.f-input{width:100%;padding:10px;border:1px solid var(--sand);border-radius:10px;margin-bottom:12px;background:var(--surface);font-family:inherit;font-size:14px;color:var(--charcoal);}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* Modal (no cropping) */
+.modal{position:fixed;inset:0;background:rgba(37,41,35,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:80;}
+.modal.open{display:flex;}
+.modal-box{background:#fff;border-radius:22px;max-width:600px;width:100%;overflow:hidden;border:1px solid var(--sand);}
+.modal-box img{width:100%;max-height:60vh;object-fit:contain;background:#f4efe6;display:block;}
+.modal-body{padding:20px 22px;}
+.close-btn{margin-top:12px;background:var(--charcoal);color:#fff;border:none;padding:9px 20px;border-radius:999px;font-weight:700;cursor:pointer;}
+
+/* WhatsApp Float */
+.whats-float{position:fixed;bottom:22px;right:22px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:50;transition:transform .2s;}
+.whats-float:hover{transform:scale(1.08);}
+
+/* Footer */
+footer{background:var(--charcoal);color:#e6dfd3;padding:56px 6% 32px;font-size:14px;}
+.footer-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px;margin-bottom:32px;}
+footer h4{color:#fff;margin-bottom:12px;font-size:15px;}
+footer ul{list-style:none;}
+footer li{margin-bottom:8px;color:#cfc7ba;}
+footer a{color:var(--sand);text-decoration:none;}
+.footer-base{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#bdb4a6;}
+
+@media(max-width:920px){
+  .hero-inner,.about-grid,.bunny-box,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:36px;}
+  .bunny-photos{grid-template-columns:1fr;}
+  .b-main{min-height:220px;}
+}
+@media(max-width:640px){
+  nav ul{gap:10px;}
+  .hero{padding:58px 5%;}
+  .hero h1{font-size:30px;}
+  section{padding:56px 5%;}
+  .polaroid-stack{grid-template-columns:1fr;}
+  .p-left,.p-right{transform:none;margin-top:0;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PAWÉ</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#shop-by-pet">Shop by Pet</a></li>
+    <li><a href="#collection">Our Collection</a></li>
+    <li><a href="#spa">Spa</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a class="nav-cta" href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Every little life matters · Boutique Concept</span>
+      <h1>Every Pet Deserves a Little Extra Love.</h1>
+      <p>From playful puppies and curious cats to gentle rabbits and beautiful birds, discover thoughtful essentials for every little companion.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#collection">Explore Our Collection</a>
+        <a class="btn btn-ghost" href="#spa">Book a Spa Slot</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="hero-pets.jpg" alt="Happy companion pets together in warm sunlight">
+    </div>
+  </div>
+</header>
+
+<div class="ribbon">
+  <span>Dogs &amp; Cats</span>
+  <span>Dedicated Rabbit Corner</span>
+  <span>Birds &amp; Perches</span>
+  <span>Spa &amp; Nail Grooming</span>
+  <span>Pickup &amp; Local Delivery</span>
+</div>
+
+<section id="about" class="band-cream reveal">
+  <div class="wrap">
+    <div class="kicker">Brand Story</div>
+    <h2>More Than a Pet Store. A Little World of Care.</h2>
+    <p class="sub">Thoughtful essentials for paws, whiskers, wings and everything in between.</p>
+    <div class="about-grid">
+      <div class="story-card">
+        <p>At PAWÉ, we believe every companion animal deserves thoughtful care. Whether your home has a playful dog, a curious cat, a gentle rabbit or a beautiful bird, our vision is to make discovering suitable everyday pet essentials simpler and more enjoyable.</p>
+        <p>Designed like a calm neighbourhood boutique, our shelves separate species clearly—so rabbit hay, bird perches, and small-pet habitats never get lost behind generic dog-and-cat aisles.</p>
+        <p style="font-size:13px;color:var(--muted);"><strong>Concept note:</strong> PAWÉ is a demo brand concept created for the ApnoAI Web Development internship. All product lines and contact entries shown here are illustrative concepts—not live stock, medical claims, or emergency vet services.</p>
+      </div>
+      <div class="polaroid-stack">
+        <div class="polaroid p-left">
+          <img src="about-store.jpg" alt="Minimal PAWE pet boutique shelf concept">
+          <span>Calm Boutique Shelves</span>
+        </div>
+        <div class="polaroid p-right">
+          <img src="about-store2.jpg" alt="Warm curated pet care display corner">
+          <span>Curated Care Corners</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop-by-pet" class="band-surface reveal">
+  <div class="wrap">
+    <div class="kicker">Equal Representation</div>
+    <h2>Shop by Pet</h2>
+    <p class="sub">Five dedicated companion tracks—giving rabbits, birds, and small pets the same visibility as dogs and cats.</p>
+    <div class="cards-5">
+      <article class="card">
+        <img src="pet-dogs.jpg" alt="Happy dog outdoors">
+        <div class="card-body"><h3>Dogs</h3><p>Food and treats, grooming essentials, toys and enrichment, collars, leashes, hygiene, and beds.</p><a class="card-link" href="#collection">Explore →</a></div>
+      </article>
+      <article class="card">
+        <img src="pet-cats.jpg" alt="Cat resting in sunlit room">
+        <div class="card-body"><h3>Cats</h3><p>Food and treats, litter and accessories, grooming, scratching toys, beds, and feeding gear.</p><a class="card-link" href="#collection">Explore →</a></div>
+      </article>
+      <article class="card">
+        <img src="pet-rabbits.jpg" alt="Gentle white rabbit on grass">
+        <div class="card-body"><h3>Rabbits</h3><p>Quality hay, rabbit-appropriate pellets, chew toys, grooming brushes, litter, habitat &amp; feeders.</p><a class="card-link" href="#bunny-corner">Explore →</a></div>
+      </article>
+      <article class="card">
+        <img src="pet-birds.jpg" alt="Bird sitting calmly on a wooden perch">
+        <div class="card-body"><h3>Birds</h3><p>Bird food, suitable perches, toys, cages and accessories, feeding bowls, and hygiene essentials.</p><a class="card-link" href="#collection">Explore →</a></div>
+      </article>
+      <article class="card">
+        <img src="pet-small.jpg" alt="Small companion pet in a cozy bed">
+        <div class="card-body"><h3>Small &amp; Other Pets</h3><p>Species-appropriate habitat and care ideas for hamsters, guinea pigs, and small companions.</p><a class="card-link" href="#collection">Explore →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bunny-corner" class="band-sage reveal">
+  <div class="wrap">
+    <div class="kicker">Signature Feature</div>
+    <h2>A Little Corner for Our Hoppy Friends.</h2>
+    <p class="sub">Because rabbits deserve more than just a small space in the pet world.</p>
+    <div class="bunny-box">
+      <div class="bunny-photos">
+        <img class="b-main" src="bunny-corner.jpg" alt="Rabbit enjoying hay in a calm setup">
+        <div class="b-side">
+          <img src="bunny-chew.jpg" alt="Rabbit chew and enrichment accessories">
+          <img src="bunny-ghibli.jpg" alt="Soft watercolor inspired bunny artwork">
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:26px;margin-bottom:10px;">Dedicated Bunny Care, Not an Afterthought.</h3>
+        <p style="color:var(--muted);">Rabbits have unique dietary and habitat rhythms. Our signature corner brings together fiber-first hay setups, safe gnawing textures, gentle shedding brushes, and spacious feeding bowls in one calm view.</p>
+        <div class="chips">
+          <span class="chip">Hay &amp; Nutrition</span>
+          <span class="chip">Chew Toys</span>
+          <span class="chip">Grooming Essentials</span>
+          <span class="chip">Habitat Accessories</span>
+          <span class="chip">Feeding Bowls</span>
+        </div>
+        <button class="btn" id="viewBunnyGallery" style="background:var(--sage);color:#fff;" type="button">View Bunny Gallery</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="band-cream reveal">
+  <div class="wrap">
+    <div class="kicker">Curated Shelves</div>
+    <h2>Our Collection</h2>
+    <p class="sub">Everyday essentials grouped by care routine—never assuming one species' item fits another.</p>
+    <div class="cards-3">
+      <div class="card"><img src="col-food.jpg" alt="Pet food bowls on wooden stand"><div class="card-body"><h3>Food &amp; Nutrition</h3><p>Species-specific daily staples and clean feeding setups.</p></div></div>
+      <div class="card"><img src="col-grooming.jpg" alt="Pet grooming brushes and towel"><div class="card-body"><h3>Grooming &amp; Hygiene</h3><p>Soft coat brushes, gentle maintenance tools, and enclosure hygiene.</p></div></div>
+      <div class="card"><img src="col-toys.jpg" alt="Cat scratching post and enrichment toys"><div class="card-body"><h3>Toys &amp; Enrichment</h3><p>Natural textures, scratching posts, and engaging play pieces.</p></div></div>
+      <div class="card"><img src="col-comfort.jpg" alt="Cozy neutral pet bed"><div class="card-body"><h3>Comfort &amp; Habitat</h3><p>Plush beds, calm resting corners, perches, and cozy enclosures.</p></div></div>
+      <div class="card"><img src="col-accessories.jpg" alt="Organized leashes and pet accessories"><div class="card-body"><h3>Everyday Accessories</h3><p>Collars, leashes, ceramic bowls, and daily routine hardware.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="spa" class="band-sage reveal">
+  <div class="wrap">
+    <div class="kicker">Gentle Grooming · Concept</div>
+    <h2>Spa &amp; Grooming Appointments</h2>
+    <p class="sub">Regular nail trimming, gentle brushing, and coat care—designed calmly for dogs, cats, and sensitive rabbits alike.</p>
+    <div class="contact-grid">
+      <div class="info-card" style="background:rgba(255,255,255,.97);color:var(--charcoal);">
+        <h3 style="margin-bottom:10px;">Thoughtful Grooming Menu</h3>
+        <ul style="padding-left:18px;color:var(--muted);line-height:1.9;">
+          <li><strong>Nail Trimming &amp; Care:</strong> Gentle trims for dogs, cats, and rabbits (ideal every 6–8 weeks).</li>
+          <li><strong>Brushing &amp; Shedding Relief:</strong> Soft coat detangling and rabbit-safe dry grooming (calm dry brushing, no stressful water baths for bunnies).</li>
+          <li><strong>Bath &amp; Hygiene Spa:</strong> Warm, calm bath sessions for dogs and suitable coats.</li>
+        </ul>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted);"><strong>Note:</strong> Demo booking request only — not a live veterinary or medical service.</p>
+      </div>
+      <div class="contact-card" style="background:#fff;color:var(--charcoal);">
+        <h3 style="margin-bottom:12px;">Book a Spa Slot</h3>
+        <label class="f-label" for="spaPet">Pet Type</label>
+        <select class="f-input" id="spaPet">
+          <option value="Rabbit">Rabbit (Nail Trim &amp; Dry Grooming)</option>
+          <option value="Dog">Dog</option>
+          <option value="Cat">Cat</option>
+          <option value="Bird / Small Pet">Bird / Small Pet</option>
+        </select>
+        <label class="f-label" for="spaService">Service</label>
+        <select class="f-input" id="spaService">
+          <option value="Nail Trimming &amp; Paw Care">Nail Trimming &amp; Paw Care</option>
+          <option value="Full Spa &amp; Coat Brushing">Full Spa &amp; Coat Brushing</option>
+          <option value="Gentle Shedding Relief">Gentle Shedding Relief</option>
+        </select>
+        <label class="f-label" for="spaDate">Preferred Date</label>
+        <input class="f-input" id="spaDate" type="date">
+        <button class="btn-wa" id="bookSpaWa" type="button" style="border:none;cursor:pointer;width:100%;text-align:center;">Request Appointment on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="moments" class="band-surface reveal">
+  <div class="wrap">
+    <div class="kicker">Editorial Diary</div>
+    <h2>Warm Little Moments</h2>
+    <p class="sub">Inspired by quiet afternoons, sunlit windows, and unhurried companionship.</p>
+    <div class="collage-strip">
+      <div class="polaroid p-left"><img src="collage-1.jpg" alt="Sleeping puppy portrait"><span>Cozy Puppy Naps</span></div>
+      <div class="polaroid p-right"><img src="collage-2.jpg" alt="Cat sleeping in warm sunlight"><span>Sunlit Window Naps</span></div>
+      <div class="polaroid p-left"><img src="gal-sleep.jpg" alt="Cat sleeping peacefully in bed"><span>Quiet Cat Slumber</span></div>
+      <div class="polaroid p-right"><img src="gal-paws.jpg" alt="Close up of calm pet paws"><span>Every Little Life</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="band-cream reveal">
+  <div class="wrap">
+    <div class="kicker">Interactive Showcase (+10 XP)</div>
+    <h2>Pet Gallery</h2>
+    <p class="sub">Filter by pet category or click any photo to open the full uncropped preview lightbox.</p>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" type="button">All</button>
+      <button class="filter-btn" data-filter="dogs" type="button">Dogs</button>
+      <button class="filter-btn" data-filter="cats" type="button">Cats</button>
+      <button class="filter-btn" data-filter="rabbits" type="button">Rabbits</button>
+      <button class="filter-btn" data-filter="birds" type="button">Birds</button>
+      <button class="filter-btn" data-filter="small" type="button">Small Pets</button>
+    </div>
+    <div class="gallery-grid">
+      <button class="g-item" data-pet="dogs" data-title="Dogs — Outdoor Walks" data-caption="Happy outdoor companion routines and walk gear." type="button"><img src="pet-dogs.jpg" alt="Dog outdoors"><div class="g-cap"><strong>Dogs — Outdoor Walks</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="dogs" data-title="Dogs — Calm Paws" data-caption="Soft bedding and calm routines for happy dogs." type="button"><img src="gal-paws.jpg" alt="Dog resting calmly"><div class="g-cap"><strong>Dogs — Calm Paws</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="dogs" data-title="Dogs — Cozy Puppy Naps" data-caption="Gentle afternoon rest for young pups." type="button"><img src="collage-1.jpg" alt="Sleeping puppy"><div class="g-cap"><strong>Dogs — Cozy Puppy Naps</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="cats" data-title="Cats — Sunlit Room" data-caption="Curious feline lounging in warm daylight." type="button"><img src="pet-cats.jpg" alt="Cat in sunlit room"><div class="g-cap"><strong>Cats — Sunlit Room</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="cats" data-title="Cats — Sunlit Corner" data-caption="Warm afternoon naps by the window." type="button"><img src="collage-2.jpg" alt="Cat sleeping by sunlit window"><div class="g-cap"><strong>Cats — Sunlit Corner</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="cats" data-title="Cats — Cozy Sleep" data-caption="Curled-up cat resting peacefully on soft neutral bedding." type="button"><img src="gal-sleep.jpg" alt="Cat sleeping in cozy bed"><div class="g-cap"><strong>Cats — Cozy Sleep</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="rabbits" data-title="Rabbits — Soft Ears" data-caption="Gentle rabbit close-up celebrating our hoppy friends." type="button"><img src="gal-ears.jpg" alt="Rabbit ears close up"><div class="g-cap"><strong>Rabbits — Soft Ears</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="rabbits" data-title="Rabbits — Hay &amp; Comfort" data-caption="Dedicated hay and calm corner setup for rabbits." type="button"><img src="bunny-corner.jpg" alt="Rabbit enjoying hay"><div class="g-cap"><strong>Rabbits — Hay &amp; Comfort</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="rabbits" data-title="Rabbits — Soft Meadow" data-caption="Dreamy watercolor-inspired bunny moment." type="button"><img src="bunny-ghibli.jpg" alt="Watercolor bunny artwork"><div class="g-cap"><strong>Rabbits — Soft Meadow</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="birds" data-title="Birds — Quiet Perches" data-caption="Natural perch corners and clean feeding setups." type="button"><img src="pet-birds.jpg" alt="Bird on perch"><div class="g-cap"><strong>Birds — Quiet Perches</strong><span>Tap to preview</span></div></button>
+      <button class="g-item" data-pet="small" data-title="Small Pets — Boutique Habitat" data-caption="Organized multi-pet habitat inspiration." type="button"><img src="gal-habitat.jpg" alt="Clean pet boutique habitat display"><div class="g-cap"><strong>Small Pets — Boutique Habitat</strong><span>Tap to preview</span></div></button>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="band-surface reveal">
+  <div class="wrap">
+    <div class="kicker">Why PAWÉ</div>
+    <h2>Built Around Respectful Pet Care</h2>
+    <p class="sub">Four pillars that shape this boutique concept.</p>
+    <div class="cards-4">
+      <div class="card"><div class="card-body"><h3>Every Pet Matters</h3><p>Rabbits, birds, and small pets get dedicated space alongside dogs and cats.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Thoughtful Essentials</h3><p>Curated, minimal shelves over cluttered discount grids.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Care Beyond Categories</h3><p>Clear species boundaries—never one-size-fits-all assumptions.</p></div></div>
+      <div class="card"><div class="card-body"><h3>A Pet-Friendly Approach</h3><p>Warm sage-and-cream aesthetics built for effortless mobile reading.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band-cream reveal">
+  <div class="wrap">
+    <div class="kicker">Visit &amp; Enquire</div>
+    <h2>Contact PAWÉ</h2>
+    <p class="sub">Sample boutique details for this internship demo concept.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-row"><strong>Boutique Concept Desk</strong><br><span style="color:var(--muted);">Lane 4, Showcase Market (Sample Demo Address)</span></div>
+        <div class="c-row"><strong>Email</strong><br><span style="color:var(--muted);">hello@pawe-concept.example</span></div>
+        <div class="c-row"><strong>Phone &amp; Hours</strong><br><span style="color:var(--muted);">+91 00000 00000 · Mon–Sat, 9:00 AM – 7:00 PM (Sample Placeholder)</span></div>
+        <a class="btn-wa" href="https://wa.me/910000000000?text=Hi%20PAWE%2C%20I%20would%20like%20to%20enquire%20about%20the%20pet%20care%20concept." target="_blank" rel="noopener">WhatsApp Enquiry</a>
+      </div>
+      <div class="info-card">
+        <h3>Pickup &amp; Local Home Delivery</h3>
+        <p style="color:var(--muted);margin:6px 0 14px;font-size:14px;">Select your preference to generate a quick WhatsApp enquiry (concept demo).</p>
+        <label class="f-label" for="deliveryMode">Delivery Option</label>
+        <select class="f-input" id="deliveryMode">
+          <option value="Store Pickup">Store Pickup (Local Counter)</option>
+          <option value="Local Home Delivery">Local Home Delivery (Enquiry-based)</option>
+        </select>
+        <label class="f-label" for="petType">Pet Category</label>
+        <select class="f-input" id="petType">
+          <option value="Dog">Dog Essentials</option>
+          <option value="Cat">Cat Essentials</option>
+          <option value="Rabbit">Rabbit Essentials</option>
+          <option value="Bird">Bird Essentials</option>
+          <option value="Small Pet">Small Pet Essentials</option>
+        </select>
+        <button class="btn-wa" id="sendDeliveryWa" type="button" style="border:none;cursor:pointer;width:100%;text-align:center;">Enquire on WhatsApp</button>
+        <p style="color:var(--muted);margin-top:12px;font-size:12px;"><strong>Disclaimer:</strong> Demo concept showcase — no live checkout or emergency vet service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>PAWÉ</h4>
+      <p style="color:#cfc7ba;">Every little life matters. Thoughtful essentials for paws, whiskers, wings and everything in between.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#shop-by-pet">Shop by Pet</a></li>
+        <li><a href="#collection">Our Collection</a></li>
+        <li><a href="#spa">Spa</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pet Categories</h4>
+      <ul>
+        <li>Dogs</li>
+        <li>Cats</li>
+        <li>Rabbits</li>
+        <li>Birds</li>
+        <li>Small &amp; Other Pets</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sample Contact</h4>
+      <ul>
+        <li>Showcase Market, Lane 4</li>
+        <li>hello@pawe-concept.example</li>
+        <li>+91 00000 00000</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>© 2026 PAWÉ — Pet Care &amp; Essentials · Internship Concept Project</span>
+    <span>Sample demo showcase</span>
+  </div>
+</footer>
+
+<a class="whats-float" href="https://wa.me/910000000000?text=Hi%20PAWE%20concept%20team" target="_blank" rel="noopener" aria-label="WhatsApp Enquiry">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="modal" id="lightbox" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <img id="modalImg" src="" alt="Gallery preview">
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <p id="modalCaption" style="color:var(--muted);margin-top:6px;"></p>
+      <button class="close-btn" id="closeModal" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const fBtns = document.querySelectorAll('.filter-btn');
+const gItems = document.querySelectorAll('.g-item');
+
+function applyFilter(f) {
+  fBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  gItems.forEach(it => it.style.display = (f === 'all' || it.dataset.pet === f) ? '' : 'none');
+}
+
+fBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+document.getElementById('viewBunnyGallery').addEventListener('click', () => {
+  applyFilter('rabbits');
+  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+});
+
+const lb = document.getElementById('lightbox');
+const mImg = document.getElementById('modalImg');
+const mTitle = document.getElementById('modalTitle');
+const mCap = document.getElementById('modalCaption');
+gItems.forEach(it => it.addEventListener('click', () => {
+  mImg.src = it.querySelector('img').src;
+  mTitle.textContent = it.dataset.title;
+  mCap.textContent = it.dataset.caption;
+  lb.classList.add('open');
+}));
+document.getElementById('closeModal').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('bookSpaWa').addEventListener('click', () => {
+  const pet = document.getElementById('spaPet').value;
+  const service = document.getElementById('spaService').value;
+  const date = document.getElementById('spaDate').value || 'earliest available slot';
+  const msg = encodeURIComponent(`Hi PAWÉ, I'd like to book a spa appointment for my ${pet} (${service}) on ${date}.`);
+  window.open(`https://wa.me/910000000000?text=${msg}`, '_blank', 'noopener');
+});
+
+document.getElementById('sendDeliveryWa').addEventListener('click', () => {
+  const mode = document.getElementById('deliveryMode').value;
+  const pet = document.getElementById('petType').value;
+  const msg = encodeURIComponent(`Hi PAWÉ, I'd like to enquire about ${pet} essentials with ${mode}.`);
+  window.open(`https://wa.me/910000000000?text=${msg}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
